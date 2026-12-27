@@ -1,5 +1,3 @@
-import com.android.build.api.dsl.ApplicationExtension
-
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -11,9 +9,13 @@ plugins {
     alias(libs.plugins.secrets.gradle.plugin)
 }
 
-configure<ApplicationExtension> {
+android {
     namespace = "gts.trackmypath"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         applicationId = "gts.trackmypath"
@@ -114,9 +116,15 @@ dependencies {
     implementation(libs.coil3.network)
 
     ksp(libs.hilt.compiler)
-    ksp(libs.kotlin.metadata.jvm) // TODO remove this when Hilt supports Kotlin 2.4.0
-    annotationProcessor(libs.kotlin.metadata.jvm) // TODO remove this when Hilt supports Kotlin 2.4.0
     ksp(libs.androidx.room.compiler)
+
+    constraints {
+        // Hilt's hiltJavaCompile task reads Kotlin metadata with the kotlin-metadata-jvm version Dagger ships,
+        // which can lag behind our Kotlin version (Dagger 2.61 ships 2.3.21, which reads metadata up to 2.4).
+        // Tied to the kotlin version, so it keeps up on future Kotlin upgrades.
+        // https://github.com/google/dagger/issues/5415
+        annotationProcessor(libs.kotlin.metadata.jvm)
+    }
 
     detektPlugins(libs.detekt.rules.ktlint.wrapper)
     detektPlugins(libs.detekt.compose.rules)
