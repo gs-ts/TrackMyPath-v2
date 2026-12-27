@@ -41,7 +41,7 @@ class ActivePathViewModel @Inject constructor(
     private val stopTrackingUseCase: StopTrackingUseCase,
     private val renameRouteUseCase: RenameRouteUseCase,
     private val deleteRouteWithPhotoMetadataUseCase: DeleteRouteWithPhotoMetadataUseCase,
-    private val observeRouteWithPhotoMetadataUseCase: ObserveRouteWithPhotoMetadataContract
+    observeRouteWithPhotoMetadataUseCase: ObserveRouteWithPhotoMetadataContract
 ) : ViewModel() {
 
     // Only user actions change the popups.
@@ -77,10 +77,10 @@ class ActivePathViewModel @Inject constructor(
         }
 
     val state: StateFlow<State> = combine(
-        routeTracker.state,
-        popups,
-        routePhotos,
-        ::toState
+        flow = routeTracker.state,
+        flow2 = popups,
+        flow3 = routePhotos,
+        transform = ::toState
     )
         .stateIn(
             scope = viewModelScope,

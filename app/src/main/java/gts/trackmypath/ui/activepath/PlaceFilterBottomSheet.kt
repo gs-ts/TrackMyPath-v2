@@ -111,7 +111,6 @@ private fun PlaceFilterBottomSheetContent(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @PreviewLightDark
 @Composable
 private fun PlaceFilterBottomSheetPreview() {

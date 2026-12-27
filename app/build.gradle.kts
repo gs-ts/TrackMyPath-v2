@@ -13,7 +13,11 @@ plugins {
 
 configure<ApplicationExtension> {
     namespace = "gts.trackmypath"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         applicationId = "gts.trackmypath"
